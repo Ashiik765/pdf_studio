@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PDF Studio — Edit PDFs in Your Browser</title>
+  <link rel="stylesheet" crossorigin href="/assets/index-5BOqKYE1.css">
+</head>
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-logo" aria-hidden="true">📄</span>
+      <b>PDF Studio</b>
+      <span id="name" class="file-name"></span>
+    </div>
+
+    <nav id="bar" class="toolbar" hidden aria-label="Editor toolbar">
+      <div class="tool-group">
+        <button id="undo" class="btn icon" title="Undo">↶</button>
+        <button id="redo" class="btn icon" title="Redo">↷</button>
+      </div>
+
+      <div class="tool-group" role="group" aria-label="Tools">
+        <button data-mode="select" class="btn">Move</button>
+        <button data-mode="edit"   class="btn">Edit PDF text</button>
+        <button data-mode="text"   class="btn">Add text</button>
+        <button data-mode="high"   class="btn">Highlight</button>
+        <button data-mode="draw"   class="btn">Draw</button>
+      </div>
+
+      <div class="tool-group" role="group" aria-label="Zoom">
+        <button id="zo" class="btn icon" title="Zoom out">−</button>
+        <button id="zi" class="btn icon" title="Zoom in">+</button>
+        <button id="fit" class="btn">Fit</button>
+      </div>
+
+      <button id="save" class="btn primary">Download PDF</button>
+    </nav>
+  </header>
+
+  <!-- ================= HOME / LANDING ================= -->
+  <section id="home" class="home">
+    <div class="home-card">
+      <h1>Edit Your PDFs Easily</h1>
+      <p class="lead">
+        Change existing text, add notes and arrange pages.
+        <strong>Your file stays in this browser.</strong>
+      </p>
+
+      <label id="drop" class="dropzone">
+        <span class="drop-icon" aria-hidden="true">⬆</span>
+        <span>Drop a PDF here or <u>browse files</u></span>
+        <input id="file" type="file" accept="application/pdf" hidden>
+      </label>
+
+      <ul class="features">
+        <li>Edit text</li>
+        <li>Add text</li>
+        <li>Highlight</li>
+        <li>Draw</li>
+        <li>Rotate, reorder, merge &amp; extract pages</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= EDITOR ================= -->
+  <main id="editor" class="editor" hidden>
+
+    <!-- Left: page thumbnails -->
+    <aside class="sidebar sidebar-left" aria-label="Pages">
+      <h2 class="sidebar-title">Pages</h2>
+      <div id="thumbs" class="thumbs"></div>
+
+      <div class="page-actions">
+        <button data-page="up"      class="btn">Move up</button>
+        <button data-page="down"    class="btn">Move down</button>
+        <button data-page="rot"     class="btn">Rotate</button>
+        <button data-page="dup"     class="btn">Duplicate</button>
+        <button data-page="blank"   class="btn">Add blank</button>
+        <button data-page="del"     class="btn danger">Delete</button>
+        <button data-page="extract" class="btn">Extract page</button>
+        <label class="btn">Merge PDF
+          <input id="merge" type="file" accept="application/pdf" hidden>
+        </label>
+      </div>
+    </aside>
+
+    <!-- Center: canvas -->
+    <div id="work" class="workspace">
+      <div id="frame" class="canvas-frame">
+        <div id="sheet" class="sheet">
+          <canvas></canvas>
+          <div id="layer" class="layer"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: properties -->
+    <aside id="props" class="sidebar sidebar-right" aria-label="Properties">
+      <h2 class="sidebar-title">Properties</h2>
+      <p id="status" class="status"></p>
+
+      <div class="field">
+        <label for="font">Font</label>
+        <select id="font">
+          <option>Helvetica</option>
+          <option>TimesRoman</option>
+          <option>Courier</option>
+        </select>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="size">Size</label>
+          <input id="size" type="number" min="4" max="200" value="14">
+        </div>
+        <div class="field">
+          <label for="color">Colour</label>
+          <input id="color" type="color" value="#000000">
+        </div>
+      </div>
+
+      <div class="checks">
+        <label class="check"><input id="bold"   type="checkbox"> Bold</label>
+        <label class="check"><input id="italic" type="checkbox"> Italic</label>
+      </div>
+
+      <button id="remove" class="btn danger full">Delete selected</button>
+
+      <p class="note">
+        Edited text is covered and redrawn. The original stays inside the file,
+        so do not use this to hide private information.
+      </p>
+    </aside>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
